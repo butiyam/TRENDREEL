@@ -46,7 +46,14 @@ const YT_REGIONS = [
   { id: "BR", label: "Brazil" },
 ];
 
-export default function FilterBar({ genre, setGenre, lang, setLang, region, setRegion, mode }) {
+const YT_DURATIONS = [
+  { id: "any", label: "Any duration" },
+  { id: "short", label: "Shorts (<4 min)" },
+  { id: "medium", label: "Videos (4–20 min)" },
+  { id: "long", label: "Movies / Long-form (>20 min)" },
+];
+
+export default function FilterBar({ genre, setGenre, lang, setLang, region, setRegion, duration, setDuration, mode }) {
   return (
     <div
       data-testid="filter-bar"
@@ -85,6 +92,18 @@ export default function FilterBar({ genre, setGenre, lang, setLang, region, setR
           </SelectTrigger>
           <SelectContent className="border-white/10 bg-[#0A0A0A] text-white">
             {YT_REGIONS.map((g) => (
+              <SelectItem key={g.id} value={g.id} className="focus:bg-white/10">{g.label}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
+      {mode === "youtube" && (
+        <Select value={duration} onValueChange={setDuration}>
+          <SelectTrigger data-testid="filter-duration" className="w-56 border-white/10 bg-black text-white">
+            <SelectValue placeholder="Content type" />
+          </SelectTrigger>
+          <SelectContent className="border-white/10 bg-[#0A0A0A] text-white">
+            {YT_DURATIONS.map((g) => (
               <SelectItem key={g.id} value={g.id} className="focus:bg-white/10">{g.label}</SelectItem>
             ))}
           </SelectContent>

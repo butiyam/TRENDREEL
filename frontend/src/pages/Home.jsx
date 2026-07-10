@@ -23,6 +23,7 @@ export default function Home() {
   const [genre, setGenre] = useState("any");
   const [lang, setLang] = useState("any");
   const [region, setRegion] = useState("IN");
+  const [duration, setDuration] = useState("long"); // any | short | medium | long — default to movie-length
   const [mediaType, setMediaType] = useState("movie"); // movie | tv (movies tab)
 
   const [movies, setMovies] = useState([]);
@@ -83,6 +84,7 @@ export default function Home() {
         const params = { q: query || "trending", max_results: 24, order: "viewCount" };
         if (region !== "any") params.region_code = region;
         if (lang !== "any") params.relevance_language = lang;
+        if (duration && duration !== "any") params.video_duration = duration;
         const range = periodRange(period);
         if (range.after) params.published_after = range.after;
         if (range.before) params.published_before = range.before;
@@ -155,6 +157,7 @@ export default function Home() {
             genre={genre} setGenre={setGenre}
             lang={lang} setLang={setLang}
             region={region} setRegion={setRegion}
+            duration={duration} setDuration={setDuration}
             mode={tab}
           />
         </div>

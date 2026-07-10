@@ -82,6 +82,8 @@ async def youtube_search(
     published_after: Optional[str] = Query(None),  # RFC3339
     published_before: Optional[str] = Query(None),
     channel_id: Optional[str] = Query(None),
+    video_duration: Optional[str] = Query(None),  # any | short | medium | long
+    video_category_id: Optional[str] = Query(None),
 ):
     params = {
         "part": "snippet",
@@ -100,6 +102,10 @@ async def youtube_search(
         params["publishedBefore"] = published_before
     if channel_id:
         params["channelId"] = channel_id
+    if video_duration and video_duration != "any":
+        params["videoDuration"] = video_duration
+    if video_category_id:
+        params["videoCategoryId"] = video_category_id
 
     data = yt_get("search", params)
     data["items"] = enrich_with_stats(data.get("items", []))
