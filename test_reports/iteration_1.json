@@ -1,0 +1,40 @@
+{
+  "summary": "Backend (YouTube real + TMDB mock) fully working. Frontend loads with hero, timeline, mode tabs, filters, trending, YouTube search, and Channel Explorer all working. Two issues: filter-region testid missing, and Movies & TV search does not populate movies-results-grid.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/ returns youtube_configured=true, tmdb_configured=false",
+    "GET /api/youtube/trending?region_code=IN returns real YouTube items with snippet + statistics",
+    "GET /api/youtube/search enriches items with statistics (viewCount present)",
+    "GET /api/youtube/channel/resolve?handle_or_query=mrbeast returns MrBeast channel",
+    "GET /api/tmdb/genres?media_type=movie returns 19 genres",
+    "GET /api/tmdb/discover with Hindi crime/thriller returns 8 mock movies (Jawan etc.)",
+    "GET /api/tmdb/trending returns 20 sorted mock items",
+    "GET /api/tmdb/search?query=drishyam returns Drishyam 2",
+    "Home page loads with hero-search-input/button, all 5 timeline tabs, both mode tabs, filter-genre, filter-language",
+    "Trending Timeline section renders trending-movies-grid on load",
+    "YouTube mode search 'crime thriller hindi' populates videos-results-grid",
+    "Channel Explorer @mrbeast shows channel-results; clicking channel loads Top Videos section",
+    "No console errors during full flow"
+  ],
+  "failed": [
+    {
+      "area": "frontend - FilterBar",
+      "issue": "data-testid=\"filter-region\" not found in the DOM (spec required it)",
+      "evidence": "Playwright locator count = 0 for [data-testid=filter-region]",
+      "priority": "MEDIUM"
+    },
+    {
+      "area": "frontend - Movies & TV search",
+      "issue": "After selecting genre=Crime + language=Hindi in Movies mode and clicking Search, movies-results-grid did not render (count 0). Backend /api/tmdb/discover with same params returns 8 results, so wiring between hero-search-button and TMDB results grid in Movies mode appears broken.",
+      "evidence": "movies-results-grid count = 0 after search click; TMDB discover endpoint works via curl",
+      "priority": "HIGH"
+    }
+  ],
+  "action_items": [
+    "Add data-testid=\"filter-region\" to the region filter in FilterBar.jsx (or confirm intended removal)",
+    "Debug Home.jsx Movies mode: verify hero-search-button click triggers /api/tmdb/discover and that movies-results-grid renders on non-empty results. Backend is confirmed working."
+  ],
+  "success_rate": {"backend": "100%", "frontend": "80%"},
+  "retest_needed": true,
+  "full_testing_deferred": true
+}
