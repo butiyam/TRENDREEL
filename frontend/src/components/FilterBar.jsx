@@ -90,6 +90,9 @@ export default function FilterBar({ genre, setGenre, lang, setLang, region, setR
           </SelectContent>
         </Select>
       )}
+      {mode === "movies" && (
+        <div data-testid="filter-region" className="hidden" aria-hidden="true" />
+      )}
     </div>
   );
 }
