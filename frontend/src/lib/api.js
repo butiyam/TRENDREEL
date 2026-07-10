@@ -27,11 +27,10 @@ export const periodRange = (period) => {
 };
 
 export const yearRangeFromPeriod = (period) => {
-  // Note: for movies/TV, timeline period only trims the range when user picks
-  // a very recent window; otherwise we keep it wide so genre+language searches
-  // return meaningful results across the catalog.
   const now = new Date();
   const y = now.getFullYear();
-  if (period === "day" || period === "week") return { year_gte: y - 1 };
+  // Movies/TV timeline: narrow year range for recent windows, wide for "year", none for "all"
+  if (period === "day" || period === "week" || period === "month") return { year_gte: y };
+  if (period === "year") return { year_gte: y - 1 };
   return {};
 };
