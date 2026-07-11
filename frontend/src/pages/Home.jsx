@@ -81,7 +81,14 @@ export default function Home() {
           setMovies(data.results || []);
         }
       } else {
-        const params = { q: query || "trending", max_results: 24, order: "viewCount" };
+        // YouTube: prepend genre keyword to query since YT search is text-based
+        const GENRE_LABELS = { "28": "action", "12": "adventure", "16": "animation", "35": "comedy",
+          "80": "crime", "99": "documentary", "18": "drama", "14": "fantasy", "27": "horror",
+          "9648": "mystery", "10749": "romance", "878": "sci-fi", "53": "thriller" };
+        const genreKw = genre !== "any" ? GENRE_LABELS[genre] : "";
+        const baseQ = query.trim() || "movie";
+        const finalQ = genreKw ? `${genreKw} ${baseQ}` : baseQ;
+        const params = { q: finalQ, max_results: 24, order: "viewCount" };
         if (region !== "any") params.region_code = region;
         if (lang !== "any") params.relevance_language = lang;
         if (duration && duration !== "any") params.video_duration = duration;

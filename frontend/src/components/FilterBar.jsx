@@ -61,7 +61,7 @@ export default function FilterBar({ genre, setGenre, lang, setLang, region, setR
     >
       <span className="font-label text-neutral-500 mr-2">Filters</span>
 
-      {mode === "movies" && (
+      {(mode === "movies" || mode === "youtube") && (
         <Select value={genre} onValueChange={setGenre}>
           <SelectTrigger data-testid="filter-genre" className="w-44 border-white/10 bg-black text-white">
             <SelectValue placeholder="Genre" />
